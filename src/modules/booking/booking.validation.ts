@@ -7,3 +7,7 @@ const createBookingSchema = z.object({
 });
 
 export { createBookingSchema };
+
+const updateBookingSchema = z.object({
+  
+})
