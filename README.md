@@ -10,7 +10,11 @@ and cancel reservations.
 
 ## Live Server
 
-Coming soon.
+Base URL: <https://eventhive-api-zr4u.onrender.com>
+
+## GitHub Repository
+
+[https://github.com/masrur-dev/eventhive-api](https://github.com/masrur-dev/eventhive-api)
 
 ## Features
 
