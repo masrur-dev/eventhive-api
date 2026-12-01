@@ -14,7 +14,7 @@ app.use(express.json());
 
 // Root Route
 app.get("/", (req, res) => {
-  res.send("Welcome to EventHive API");
+  res.send("Welcome to Event API");
 });
 
 // API Routes

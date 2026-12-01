@@ -1,7 +1,7 @@
 
-# EventHive API
+# Event API 
 
-EventHive is a RESTful event management and ticket booking API
+Event API is a RESTful event management and ticket booking API
 built with Node.js, Express.js, TypeScript, and PostgreSQL.
 
 The platform allows organizers to create and manage events,
@@ -10,11 +10,11 @@ and cancel reservations.
 
 ## Live Server
 
-Base URL: <https://eventhive-api-zr4u.onrender.com>
+Base URL: <https://Event API-api-zr4u.onrender.com>
 
 ## GitHub Repository
 
-[https://github.com/masrur-dev/eventhive-api](https://github.com/masrur-dev/eventhive-api)
+[https://github.com/masrur-dev/Event API-api](https://github.com/masrur-dev/Event API-api)
 
 ## Features
 
