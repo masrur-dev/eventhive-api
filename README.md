@@ -7,8 +7,8 @@ The platform allows organizers to create and manage events, while authenticated 
 
 ## Live Server
 
-- Live API: https://eventhive-api-zr4u.onrender.com
-- GitHub Repository: https://github.com/masrur-dev/eventhive-api
+- Live API: <https://eventhive-api-zr4u.onrender.com>
+- GitHub Repository: <https://github.com/masrur-dev/eventhive-api>
 
 ## Features
 
@@ -341,11 +341,11 @@ The application is deployed on Render with a Neon PostgreSQL database.
 
 ### Live API
 
-https://eventhive-api-zr4u.onrender.com
+<https://eventhive-api-zr4u.onrender.com>
 
 ## Author
 
-**Md Sahriyar Masrur**
+### Md Sahriyar Masrur
 
 GitHub: https://github.com/masrur-dev
 
