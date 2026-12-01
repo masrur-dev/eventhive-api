@@ -1,20 +1,14 @@
 
-# Event API 
+# Event API
 
-Event API is a RESTful event management and ticket booking API
-built with Node.js, Express.js, TypeScript, and PostgreSQL.
+Event API is a RESTful event management and ticket booking API built with Node.js, Express.js, TypeScript, and PostgreSQL.
 
-The platform allows organizers to create and manage events,
-while authenticated users can book tickets, view their bookings,
-and cancel reservations.
+The platform allows organizers to create and manage events, while authenticated users can book tickets, view their bookings, and cancel reservations.
 
 ## Live Server
 
-Base URL: <https://Event API-api-zr4u.onrender.com>
-
-## GitHub Repository
-
-[https://github.com/masrur-dev/Event API-api](https://github.com/masrur-dev/Event API-api)
+- Live API: https://eventhive-api-zr4u.onrender.com
+- GitHub Repository: https://github.com/masrur-dev/eventhive-api
 
 ## Features
 
@@ -47,10 +41,11 @@ Base URL: <https://Event API-api-zr4u.onrender.com>
 | Zod | Request validation |
 | tsup | Production build |
 | tsx | Development server |
+| Render | Backend deployment |
 
 ## Project Architecture
 
-The project follows a modular layered architecture.
+The project follows a modular layered architecture to maintain separation of concerns and improve code maintainability.
 
     src/
     ├── config/
@@ -64,34 +59,60 @@ The project follows a modular layered architecture.
     ├── app.ts
     └── server.ts
 
-Request flow:
+### Request Flow
 
-    Route → Middleware → Controller
-          → Service → Repository → Database
+    Client Request
+          ↓
+        Route
+          ↓
+      Middleware
+          ↓
+      Controller
+          ↓
+        Service
+          ↓
+      Repository
+          ↓
+      PostgreSQL
 
 ## Database Design
 
-The PostgreSQL database contains three relational tables:
+The PostgreSQL database contains three relational tables.
 
-- users
-- events
-- bookings
+### Users
 
-Database integrity is maintained using primary keys,
-foreign keys, unique constraints, check constraints,
-and transactions.
+Stores user information, hashed passwords, and user roles.
 
-The database schema is available in the root schema.sql file.
+### Events
+
+Stores event details, organizer information, ticket prices, and seat availability.
+
+### Bookings
+
+Stores ticket reservations, attendee information, booking status, and total booking prices.
+
+### Database Relationships
+
+- One user can organize multiple events.
+- One user can create multiple bookings.
+- One event can have multiple bookings.
+
+Database integrity is maintained using primary keys, foreign keys, unique constraints, check constraints, and transactions.
+
+The database schema is available in the root `schema.sql` file.
 
 ## User Roles
 
 ### Organizer
 
 - Create events
+- Browse and search events
+- View event details
 - Update own events
 - Delete own events
 - Book tickets for other organizers' events
-- View and cancel own bookings
+- View own bookings
+- Cancel own bookings
 
 ### Attendee
 
@@ -130,13 +151,43 @@ The database schema is available in the root schema.sql file.
 
 ## Authentication
 
-Protected endpoints require a valid JWT token in
-the Authorization header.
+The API uses JSON Web Tokens (JWT) for authentication.
+
+After a successful login, the server generates a signed JWT containing the user's ID and role.
+
+Protected endpoints require a valid token in the Authorization header.
 
     Authorization: Bearer YOUR_JWT_TOKEN
 
-The API also supports passing the raw JWT token
-in the Authorization header.
+The API also supports passing the raw JWT token in the Authorization header.
+
+Invalid, missing, or expired tokens return a 401 Unauthorized response.
+
+## Role-Based Access Control
+
+The application supports two roles:
+
+- organizer
+- attendee
+
+Authentication middleware verifies the user's identity, while authorization middleware and service-level ownership checks control access to protected resources.
+
+Users cannot modify resources that belong to other users without the required permissions.
+
+## SQL Injection Prevention
+
+The application uses parameterized SQL queries through the PostgreSQL driver.
+
+Example:
+
+    const result = await pool.query(
+      "SELECT * FROM users WHERE email = $1",
+      [email]
+    );
+
+User input is passed separately from SQL statements to prevent SQL injection.
+
+Database queries are managed within the repository layer.
 
 ## Business Rules
 
@@ -145,13 +196,14 @@ in the Authorization header.
 - Users cannot book their own events.
 - Users cannot book tickets for past events.
 - Bookings cannot exceed available seats.
+- Successful bookings reduce available seats.
 - Cancelled bookings restore available seats.
 - Already cancelled bookings cannot be cancelled again.
+- Past-event bookings cannot be cancelled.
 - Events with confirmed bookings cannot be deleted.
 - Event capacity cannot be reduced below confirmed tickets.
 - Event price changes do not affect existing booking prices.
-- Concurrent bookings are protected through transactions
-  and PostgreSQL row-level locking.
+- Concurrent bookings are protected through transactions and PostgreSQL row-level locking.
 
 ## Installation and Setup
 
@@ -162,9 +214,17 @@ in the Authorization header.
 - PostgreSQL database or Neon account
 - Git
 
+### Clone the Repository
+
+    git clone https://github.com/masrur-dev/eventhive-api.git
+
+### Navigate to the Project Directory
+
+    cd eventhive-api
+
 ### Install Dependencies
 
-    npm install
+    npm ci
 
 ### Configure Environment Variables
 
@@ -179,13 +239,13 @@ Update the environment variables:
     JWT_SECRET=your_secure_jwt_secret
     JWT_EXPIRES_IN=7d
 
-Never commit the actual .env file.
+Never commit the actual `.env` file or expose sensitive credentials.
 
-### Initialize Database
+### Initialize the Database
 
-Execute the schema.sql file in your PostgreSQL database.
+Execute the `schema.sql` file in your PostgreSQL database before starting the application.
 
-### Run Development Server
+### Run the Development Server
 
     npm run dev
 
@@ -201,7 +261,7 @@ The API will be available at:
 
     npm run build
 
-### Start Production Server
+### Start the Production Server
 
     npm start
 
@@ -235,14 +295,26 @@ The API will be available at:
 | 409 | Conflict |
 | 500 | Internal server error |
 
+## Security Features
+
+- bcrypt password hashing
+- JWT authentication
+- Token expiration
+- Role-based authorization
+- Resource ownership validation
+- Parameterized SQL queries
+- Environment variable configuration
+- Zod request validation
+- Database constraints
+- Centralized error handling
+
 ## Testing
 
-The API has been tested locally using cURL
-and Thunder Client.
+The API has been tested locally using cURL.
 
 Verified scenarios include:
 
-- All ten API endpoints
+- All ten required API endpoints
 - Duplicate email rejection
 - Invalid login credentials
 - Invalid JWT rejection
@@ -255,15 +327,28 @@ Verified scenarios include:
 - Cascade deletion
 - Past-event booking restriction
 
+## Deployment
+
+The application is deployed on Render with a Neon PostgreSQL database.
+
+### Build Command
+
+    npm ci --include=dev && npm run build
+
+### Start Command
+
+    npm start
+
+### Live API
+
+https://eventhive-api-zr4u.onrender.com
+
 ## Author
 
-Md Sahriyar Masrur
+**Md Sahriyar Masrur**
 
 GitHub: https://github.com/masrur-dev
 
 ## Project Purpose
 
-This project was developed as a backend development
-assignment to demonstrate REST API design, authentication,
-relational database management, and transactional
-business logic.
+This project was developed as a backend development assignment to demonstrate REST API design, authentication, authorization, relational database management, modular architecture, and transactional business logic.
