@@ -1,4 +1,3 @@
-
 # Event API
 
 Event API is a RESTful event management and ticket booking API built with Node.js, Express.js, TypeScript, and PostgreSQL.
@@ -28,20 +27,20 @@ The platform allows organizers to create and manage events, while authenticated 
 
 ## Technology Stack
 
-| Technology | Purpose |
-| --- | --- |
-| Node.js 22 | JavaScript runtime |
-| TypeScript | Type safety |
-| Express.js | Backend framework |
+| Technology | Purpose             |
+| ---------- | ------------------- |
+| Node.js 22 | JavaScript runtime  |
+| TypeScript | Type safety         |
+| Express.js | Backend framework   |
 | PostgreSQL | Relational database |
-| Neon | Cloud database |
-| pg | PostgreSQL driver |
-| JWT | Authentication |
-| bcrypt | Password hashing |
-| Zod | Request validation |
-| tsup | Production build |
-| tsx | Development server |
-| Render | Backend deployment |
+| Neon       | Cloud database      |
+| pg         | PostgreSQL driver   |
+| JWT        | Authentication      |
+| bcrypt     | Password hashing    |
+| Zod        | Request validation  |
+| tsup       | Production build    |
+| tsx        | Development server  |
+| Render     | Backend deployment  |
 
 ## Project Architecture
 
@@ -126,28 +125,28 @@ The database schema is available in the root `schema.sql` file.
 
 ### Authentication
 
-| Method | Endpoint | Access |
-| --- | --- | --- |
-| POST | /api/v1/auth/signup | Public |
-| POST | /api/v1/auth/login | Public |
+| Method | Endpoint            | Access |
+| ------ | ------------------- | ------ |
+| POST   | /api/v1/auth/signup | Public |
+| POST   | /api/v1/auth/login  | Public |
 
 ### Events
 
-| Method | Endpoint | Access |
-| --- | --- | --- |
-| POST | /api/v1/events | Organizer |
-| GET | /api/v1/events | Public |
-| GET | /api/v1/events/:id | Public |
-| PATCH | /api/v1/events/:id | Event owner |
+| Method | Endpoint           | Access      |
+| ------ | ------------------ | ----------- |
+| POST   | /api/v1/events     | Organizer   |
+| GET    | /api/v1/events     | Public      |
+| GET    | /api/v1/events/:id | Public      |
+| PATCH  | /api/v1/events/:id | Event owner |
 | DELETE | /api/v1/events/:id | Event owner |
 
 ### Bookings
 
-| Method | Endpoint | Access |
-| --- | --- | --- |
-| POST | /api/v1/bookings | Authenticated |
-| GET | /api/v1/bookings | Authenticated |
-| PATCH | /api/v1/bookings/:id/cancel | Booking owner |
+| Method | Endpoint                    | Access        |
+| ------ | --------------------------- | ------------- |
+| POST   | /api/v1/bookings            | Authenticated |
+| GET    | /api/v1/bookings            | Authenticated |
+| PATCH  | /api/v1/bookings/:id/cancel | Booking owner |
 
 ## Authentication
 
@@ -284,16 +283,16 @@ The API will be available at:
 
 ## HTTP Status Codes
 
-| Status | Description |
-| --- | --- |
-| 200 | Successful request |
-| 201 | Resource created |
-| 400 | Invalid request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Resource not found |
-| 409 | Conflict |
-| 500 | Internal server error |
+| Status | Description           |
+| ------ | --------------------- |
+| 200    | Successful request    |
+| 201    | Resource created      |
+| 400    | Invalid request       |
+| 401    | Unauthorized          |
+| 403    | Forbidden             |
+| 404    | Resource not found    |
+| 409    | Conflict              |
+| 500    | Internal server error |
 
 ## Security Features
 
@@ -352,3 +351,7 @@ GitHub: https://github.com/masrur-dev
 ## Project Purpose
 
 This project was developed as a backend development assignment to demonstrate REST API design, authentication, authorization, relational database management, modular architecture, and transactional business logic.
+
+## Project Demonstration Video
+
+[Watch Event API Project Demonstration](https://drive.google.com/file/d/1c9GYUIApncJmH2H2_liqueCbkrIKRLwe/view?usp=drive_link)
